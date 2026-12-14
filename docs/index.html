@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chmod, in plain words · Shakra</title>
+<meta name="description" content="Type a permission like 755 or rwxr-xr-x and read it in plain words: who can read, write and run the file, and which settings are risky. Runs in your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="wordmark" href="https://github.com/shakra000/shakra-linux-perms">
+    <span class="mark">SHAKRA</span><span class="slash">/</span>
+  </a>
+  <p class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</p>
+</header>
+
+<main>
+  <h1>chmod, in plain words</h1>
+  <p class="lede">Type a permission and read what it actually allows: who can read the file, who can change it, who can run it, and which settings are worth worrying about.</p>
+
+  <section class="card">
+    <label class="field-label" for="mode">Permission</label>
+    <input id="mode" class="mode-input" type="text" value="755" spellcheck="false" autocomplete="off" inputmode="text" aria-describedby="status">
+    <p id="status" class="status" role="status"></p>
+
+    <div class="toggles">
+      <div class="type-toggle" role="group" aria-label="File or folder">
+        <button type="button" class="type is-on" data-type="file">A file</button>
+        <button type="button" class="type" data-type="dir">A folder</button>
+      </div>
+      <div class="chips" id="presets">
+        <button type="button" class="chip" data-mode="644">644</button>
+        <button type="button" class="chip" data-mode="755">755</button>
+        <button type="button" class="chip" data-mode="600">600</button>
+        <button type="button" class="chip" data-mode="777">777</button>
+        <button type="button" class="chip" data-mode="4755">4755</button>
+      </div>
+    </div>
+
+    <div class="matrix" id="matrix" role="group" aria-label="Tick what each group can do">
+      <div class="matrix-row head"><span></span><span>read</span><span>write</span><span>run</span></div>
+      <div class="matrix-row"><span class="row-label">you</span>
+        <label><input type="checkbox" data-class="0" data-bit="r" checked><span>r</span></label>
+        <label><input type="checkbox" data-class="0" data-bit="w" checked><span>w</span></label>
+        <label><input type="checkbox" data-class="0" data-bit="x" checked><span>x</span></label>
+      </div>
+      <div class="matrix-row"><span class="row-label">your group</span>
+        <label><input type="checkbox" data-class="1" data-bit="r" checked><span>r</span></label>
+        <label><input type="checkbox" data-class="1" data-bit="w"><span>w</span></label>
+        <label><input type="checkbox" data-class="1" data-bit="x" checked><span>x</span></label>
+      </div>
+      <div class="matrix-row"><span class="row-label">everyone else</span>
+        <label><input type="checkbox" data-class="2" data-bit="r" checked><span>r</span></label>
+        <label><input type="checkbox" data-class="2" data-bit="w"><span>w</span></label>
+        <label><input type="checkbox" data-class="2" data-bit="x" checked><span>x</span></label>
+      </div>
+      <div class="matrix-row special"><span class="row-label">special</span>
+        <label class="wide"><input type="checkbox" id="setuid"><span>setuid</span></label>
+        <label class="wide"><input type="checkbox" id="setgid"><span>setgid</span></label>
+        <label class="wide"><input type="checkbox" id="sticky"><span>sticky</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What it means</h2>
+    <p id="symbolic" class="symbolic">-rwxr-xr-x</p>
+    <table class="rights">
+      <thead><tr><th scope="col">Who</th><th scope="col">Bits</th><th scope="col">Can</th></tr></thead>
+      <tbody id="rights-body"></tbody>
+    </table>
+    <ul id="notes" class="notes"></ul>
+  </section>
+
+  <section class="card">
+    <h2>In the terminal</h2>
+    <pre class="code" id="command">chmod 755 file</pre>
+    <p class="code-note">The same thing in the shell, and the command that reads it back: <code>perms.py</code> in <a href="https://github.com/shakra000/shakra-linux-perms">this repository</a> prints the mode of every file in a folder and flags the risky ones.</p>
+  </section>
+
+  <p class="note">Nothing here is sent anywhere: the page does the whole thing in your browser. It reads permissions, it never changes them.</p>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/shakra000">Shakra</a> · MIT licence · No tracking, no network calls.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
