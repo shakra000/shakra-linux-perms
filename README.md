@@ -1,4 +1,8 @@
-# perms
+# perms — explain Linux file permissions in plain words
+
+Say what a file's permissions mean, and flag the dangerous ones like 777 and setuid.
+
+Live page: **https://shakra000.github.io/shakra-linux-perms/**
 
 > **بالعربية:** أداة لينكس تقرأ صلاحيات الملفات وتشرحها بالكلمات، وتنبّهك على الصلاحيات الخطيرة مثل 777 و setuid، مع صفحة ويب تجرّبها في المتصفح.
 
